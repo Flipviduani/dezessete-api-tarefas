@@ -1,3 +1,22 @@
+server:
+  port: 8083
+
 spring:
   application:
     name: dezessete-api-tarefas
+
+  datasource:
+    url: jdbc:postgresql://localhost:5435/bd-tarefas
+    username: vidu
+    password: vidu
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
