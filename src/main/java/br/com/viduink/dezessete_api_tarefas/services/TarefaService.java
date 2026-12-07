@@ -9,6 +9,8 @@ import br.com.viduink.dezessete_api_tarefas.repositories.TarefaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class TarefaService {
 
@@ -32,7 +34,58 @@ public class TarefaService {
         //Salvar a tarefa no banco de dados
         tarefaRepository.save(tarefa);
 
-        //Retoornar os dados da tarefa (Response)
+        //Retornar os dados da tarefa (Response)
+        return toResponse(tarefa);
+    }
+
+    //Método para atualizar uma tarefa existente
+    public TarefaResponse alterar(UUID Id, TarefaRequest request) {
+
+        //Procurando a tarefa no banco através do ID:
+        var tarefa = tarefaRepository.findById(Id)
+                .orElseThrow(() -> new IllegalArgumentException("Tarefa não encontrada para edição."));
+
+        tarefa.setNome(request.nome());
+        tarefa.setData(request.data());
+        tarefa.setHora(request.hora());
+        tarefa.setPrioridade(Prioridade.valueOf(request.prioridade()));
+        tarefa.setCategoria(Categoria.valueOf(request.categoria()));
+        tarefa.setUsuario(request.usuario());
+
+        //Salvar a tarefa no banco de dados
+        tarefaRepository.save(tarefa);
+
+        //Retornar os dados da tarefa (Response)
+        return toResponse(tarefa);
+    }
+
+    //Método para alterar o status de finalizado de uma tarefa existente
+    public TarefaResponse finalizar(UUID Id, Boolean finalizada) {
+
+        //Procurando a tarefa no banco através do ID:
+        var tarefa = tarefaRepository.findById(Id)
+                .orElseThrow(() -> new IllegalArgumentException("Tarefa não encontrada para edição."));
+
+        tarefa.setFinalizada(finalizada);
+
+        //Salvar a tarefa no banco de dados
+        tarefaRepository.save(tarefa);
+
+        //Retornar os dados da tarefa (Response)
+        return toResponse(tarefa);
+    }
+
+    //Método para excluir uma tarefa existente
+    public TarefaResponse excluir(UUID Id) {
+
+        //Procurando a tarefa no banco através do ID:
+        var tarefa = tarefaRepository.findById(Id)
+                .orElseThrow(() -> new IllegalArgumentException("Tarefa não encontrada para edição."));
+
+        //Excluir a tarefa no banco de dados
+        tarefaRepository.delete(tarefa);
+
+        //Retornar os dados da tarefa (Response)
         return toResponse(tarefa);
     }
 
