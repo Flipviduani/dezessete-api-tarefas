@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @RestController
@@ -63,4 +64,22 @@ public class TarefaController {
         }
     }
 
+    @GetMapping()
+    public ResponseEntity<?> getByDatas(
+            @RequestParam LocalDate dataInicio,
+            @RequestParam LocalDate dataFim,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanho
+    ) {
+        try {
+            //Executando a consulta de tarefas
+            var response = tarefaService.consultar(dataInicio, dataFim, pagina, tamanho);
+
+            //HTTP 200 - OK
+            return ResponseEntity.status(200).body(response);
+        } catch (Exception e) {
+            //HTTP 500 - INTERNAL SERVER ERROR
+            return ResponseEntity.status(500).body(e.getMessage());
+        }
+    }
 }
