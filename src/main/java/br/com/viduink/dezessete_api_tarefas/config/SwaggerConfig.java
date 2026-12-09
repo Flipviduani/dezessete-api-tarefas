@@ -26,6 +26,6 @@ public class SwaggerConfig {
                                 - Docker
                                 """)
                         .contact(new Contact()
-                                .name("Professor Sergio Mendes - COTI Informática")));
+                                .name("Felipe Viduani - Vidu Ink")));
     }
 }
