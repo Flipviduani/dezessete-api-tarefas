@@ -1,5 +1,19 @@
-
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/bd-tarefas"
+    ports:
+      - "8083:8083"
+    networks:
+      - dezessete-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   postgres:
     image: postgres:16
     container_name: dezessete-api-tarefas-postgres
@@ -15,7 +29,7 @@ services:
     networks:
       - dezessete-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U vidu -d bd-tarefas"]
+      test: [ "CMD-SHELL", "pg_isready -U vidu -d bd-tarefas" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -38,7 +52,7 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost/misc/ping')"]
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost/misc/ping')" ]
       interval: 30s
       timeout: 10s
       retries: 5
